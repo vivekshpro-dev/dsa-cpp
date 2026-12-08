@@ -175,19 +175,28 @@ if (mp.find(prefixSum) == mp.end())
 
 ##### `Approach` :
 - Use three pointers :
-- lo -> boundary of 0s region (start)
+- low -> boundary of 0s region (start)
 - mid -> current element being examined
-- hi -> boundary of 2s region (end)
-- Traverse while mid <= hi :
-- if arr[mid] == 0 -> swap(arr[lo], arr[mid]) , lo++ , mid++
+- high -> boundary of 2s region (end)
+- Traverse while mid <= high :
+- if arr[mid] == 0 -> swap(arr[low], arr[mid]) , low++ , mid++
 - if arr[mid] == 1 -> mid++
-- if arr[mid] == 2 -> swap(arr[mid], arr[hi]) , hi-- (don't increment mid)
+- if arr[mid] == 2 -> swap(arr[mid], arr[high]) , high-- (don't increment mid)
 
 ```
-while (mid <= hi) {
-    if (arr[mid] == 0)      swap(arr[lo++], arr[mid++]);
-    else if (arr[mid] == 1) mid++;
-    else                    swap(arr[mid], arr[hi--]);
+while (mid <= high) {
+    if (arr[mid] == 0){
+        swap(arr[low], arr[mid]);
+        low++;
+        mid++;
+    }
+    else if (arr[mid] == 1) {
+        mid++;
+    }
+    else {
+        swap(arr[mid], arr[high]);
+        high--;
+    }
 }
 ```
 
@@ -208,14 +217,14 @@ while (mid <= hi) {
 - A negative running sum is never useful -> reset it
 
 ##### `Approach` :
-- Initialise currentSum = arr[0] , maxSum = arr[0]
+- Initialise currentSum = 0 , maxSum = 0
 - Traverse from index 1 :
 - currentSum = max(arr[i], currentSum + arr[i])
 - maxSum = max(maxSum, currentSum)
 - Return maxSum
 
 ```
-int currentSum = arr[0], maxSum = arr[0];
+int currentSum = 0, maxSum = 0;
 for (int i = 1; i < n; i++) {
     currentSum = max(arr[i], currentSum + arr[i]);
     maxSum = max(maxSum, currentSum);
@@ -234,7 +243,7 @@ return maxSum;
 
 #### `Optimal Solution` :
 ##### `IDEA` :
-- Find the first decreasing element from the right (pivot)
+- Find the first breakpoint element from the right (pivot)
 - Swap it with the smallest element greater than it from its right
 - Reverse the suffix after pivot position to get smallest arrangement
 

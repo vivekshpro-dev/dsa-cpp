@@ -3,6 +3,7 @@
 # include <unordered_map>
 // Compute length of the longest subarray with sum k
 // Prefix Sum + Hashmap
+// PrefixSum(0, i-1) = PrefixSum(0, j) - SubarraySum(i, j)
 
 int maxLen(std::vector<int> arr, int n, int k) {
   // map prefix sum -> first index seen

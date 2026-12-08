@@ -7,7 +7,7 @@
 int maxSubArray(std::vector<int>& nums) {
         
     // maximum sum
-    long long maxi = LLONG_MIN; 
+    long long maxSum = LLONG_MIN; 
         
     // current sum of subarray
     long long sum = 0;
@@ -29,10 +29,9 @@ int maxSubArray(std::vector<int>& nums) {
         // add current element to the sum
         sum += nums[i]; 
             
-        /* Update maxi and subarray indice
-            s if current sum is greater*/
-        if (sum > maxi) {
-            maxi = sum;
+        // Update maxi and subarray indices if current sum is greater
+        if (sum > maxSum) {
+            maxSum = sum;
             ansStart = start;
             ansEnd = i;
         }
@@ -51,7 +50,7 @@ int maxSubArray(std::vector<int>& nums) {
     std::cout << "]" << std::endl;
         
     // Return the maximum subarray sum found
-    return maxi;
+    return maxSum;
 }
 
 // Time Complexity: O(n), traverse array only once
